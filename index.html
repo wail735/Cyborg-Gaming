@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+    />
+    <title>Cyborg Gaming</title>
+
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style type="text/tailwindcss">
+      @theme {
+        --font-sans: "Poppins", ui-sans-serif, system-ui;
+        --color-brand: #ec4899;
+        --color-dark-bg: #1f2122;
+        --color-card-bg: #27292a;
+      }
+
+      *::selection {
+        background-color: var(--color-brand);
+        color: white;
+      }
+
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #1f2122;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #ec4899;
+        border-radius: 10px;
+      }
+       #menu.active {
+        display: flex;
+      }
+
+      #menu a.active {
+        color: #ec4899;
+      }
+    </style>
+  </head>
+
+  <body
+    class="bg-dark-bg text-gray-300 font-sans antialiased min-h-screen pb-10"
+  >
+    <!-- loading -->
+    <div
+      id="welcome-screen"
+      class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#1f2122] transition-all duration-1000 ease-in-out transform scale-100"
+    >
+      <div class="relative w-32 h-32 flex items-center justify-center">
+        <!-- Outer Ring -->
+        <div class="absolute inset-0 rounded-full border-t-4 border-r-4 border-b-4 border-brand border-l-transparent animate-spin ring-1 ring-brand/50 shadow-[0_0_15px_rgba(236,72,153,0.6)]"></div>
+        
+        <!-- Inner Ring -->
+        <div class="absolute inset-3 rounded-full border-t-2 border-l-2 border-b-2 border-white/80 border-r-transparent animate-[spin_1.5s_linear_infinite_reverse] shadow-[0_0_10px_rgba(255,255,255,0.4)]"></div>
+        
+        <!-- Center Gamepad Icon -->
+        <i class="fa-solid fa-gamepad text-brand text-3xl animate-pulse"></i>
+      </div>
+      
+      <!-- Text -->
+      <div class="mt-8 font-bold text-white tracking-[0.3em] font-mono text-sm relative group flex flex-col items-center">
+        INITIALIZING
+        <div class="mt-2 text-[10px] text-brand uppercase font-sans font-light opacity-80 animate-pulse tracking-widest">Cyborg Systems</div>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <!-- navigation -->
+      <nav class="flex items-center justify-between py-6 relative z-50">
+        <div class="flex items-center gap-8">
+          <a href="index.html" class="shrink-0">
+            <img
+              src="./assets/images/logo.png"
+              alt="Cyborg Logo"
+              class="w-32 md:w-40 hover:opacity-80 transition"
+            />
+          </a>
+
+          <div class="hidden lg:block h-8 w-px bg-gray-500/20"></div>
+
+          <div
+            class="hidden lg:flex items-center bg-card-bg rounded-full px-5 py-2 group focus-within:ring-2 focus-within:ring-brand/50 transition-all"
+          >
+            <i
+              class="fa-solid fa-magnifying-glass text-gray-500 group-focus-within:text-brand"
+            ></i>
+            <input
+              type="text"
+              placeholder="Search games..."
+              class="bg-transparent border-none text-sm outline-none w-64 ml-3 placeholder:text-gray-500 text-white"
+            />
+          </div>
+        </div>
+
+        <button
+          id="burger"
+          class="lg:hidden flex flex-col gap-1.5 p-2 focus:outline-none z-50"
+          aria-label="Toggle Menu"
+        >
+          <span
+            id="l1"
+            class="w-7 h-0.5 bg-brand transition-all duration-300"
+          ></span>
+          <span
+            id="l2"
+            class="w-7 h-0.5 bg-brand transition-all duration-300"
+          ></span>
+          <span
+            id="l3"
+            class="w-7 h-0.5 bg-brand transition-all duration-300"
+          ></span>
+        </button>
+
+        <ul
+          id="menu"
+          class="fixed inset-0 bg-dark-bg/95 flex flex-col items-center justify-center gap-8 translate-x-full transition-transform duration-300 lg:static lg:flex-row lg:bg-transparent lg:translate-x-0 lg:gap-10"
+        >
+          <li>
+            <a
+              href="index.html"
+              class="text-lg lg:text-sm font-medium hover:text-brand transition-colors active"
+              >Home</a
+            >
+          </li>
+          <li>
+            <a
+              href="browse.html"
+              class="text-lg lg:text-sm font-medium hover:text-brand transition-colors"
+              >Browse</a
+            >
+          </li>
+          <li>
+            <a
+              href="details.html"
+              class="text-lg lg:text-sm font-medium hover:text-brand transition-colors"
+              >Details</a
+            >
+          </li>
+          <li>
+            <a
+              href="profile.html"
+              class="flex items-center gap-3 bg-brand text-white px-6 py-2.5 rounded-full font-semibold hover:bg-white hover:text-brand transition-all shadow-lg shadow-brand/20"
+            >
+              Profile
+              <img
+                src="./assets/images/profile-header.jpg"
+                alt="User"
+                class="w-6 h-6 rounded-full border border-white/20 object-cover"
+              />
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- main -->
+      <main class="bg-[#27292a] rounded-[45px] p-6 lg:p-12 mt-8">
+        <!-- Section1 -->
+        <section
+          data-aos="fade-down"
+          data-aos-duration="1000"
+          class="bg-[url('./assets/images/banner-bg.jpg')] bg-cover bg-center rounded-[45px] min-h-[400px] flex items-center px-8 md:px-16 py-20 mb-12 shadow-inner"
+        >
+          <div class="w-full text-center lg:text-left">
+            <h6 class="text-white text-xl font-medium mb-4">
+              Welcome To Cyborg
+            </h6>
+            <h1
+              class="text-white text-3xl md:text-5xl lg:text-6xl font-bold uppercase leading-tight mb-10"
+            >
+              <span class="text-pink-500">Browse</span> Our Popular
+              <br class="hidden md:block" />
+              Games Here
+            </h1>
+            <button
+              class="bg-pink-500 text-white px-10 py-4 rounded-full font-bold uppercase text-sm tracking-widest hover:bg-white hover:text-pink-500 transition-all duration-300 cursor-pointer"
+            >
+              Browse Now
+            </button>
+          </div>
+        </section>
+        <!-- Section2 -->
+        <section class="bg-[#1f2122] rounded-[45px] p-8 lg:p-10 relative">
+          <h3 class="text-2xl lg:text-3xl font-bold text-white mb-8">
+            <span class="underline decoration-pink-500 underline-offset-8"
+              >Most Popular</span
+            >
+            <span class="text-pink-500">Right Now</span>
+          </h3>
+
+          <div
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-16"
+          >
+            <div
+              data-aos="fade-up"
+              class="bg-[#27292a] rounded-[25px] p-5 hover:transform hover:scale-105 transition duration-300"
+            >
+              <img
+                src="./assets/images/popular-01.jpg"
+                class="rounded-[25px] w-full mb-4 aspect-[4/3] object-cover"
+              />
+              <div class="flex justify-between items-start">
+                <div>
+                  <h4 class="text-white font-bold">Fortnite</h4>
+                  <p class="text-gray-500 text-sm">Sandbox</p>
+                </div>
+                <div class="text-right text-white text-sm">
+                  <div class="flex items-center gap-1 justify-end">
+                    <i class="fa-solid fa-star text-yellow-400 text-[10px]"></i>
+                    4.8
+                  </div>
+                  <div class="flex items-center gap-1 mt-1 justify-end">
+                    <i
+                      class="fa-solid fa-download text-pink-500 text-[10px]"
+                    ></i>
+                    2.3M
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div
+              data-aos="fade-up"
+              class="bg-[#27292a] rounded-[25px] p-5 hover:transform hover:scale-105 transition duration-300"
+            >
+              <img
+                src="./assets/images/popular-02.jpg"
+                class="rounded-[25px] w-full mb-4 aspect-[4/3] object-cover"
+              />
+              <div class="flex justify-between items-start">
+                <div>
+                  <h4 class="text-white font-bold">PubG</h4>
+                  <p class="text-gray-500 text-sm">Battle S</p>
+                </div>
+                <div class="text-right text-white text-sm">
+                  <div class="flex items-center gap-1 justify-end">
+                    <i class="fa-solid fa-star text-yellow-400 text-[10px]"></i>
+                    4.8
+                  </div>
+                  <div class="flex items-center gap-1 mt-1 justify-end">
+                    <i
+                      class="fa-solid fa-download text-pink-500 text-[10px]"
+                    ></i>
+                    2.3M
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div
+              data-aos="fade-up"
+              class="bg-[#27292a] rounded-[25px] p-5 hover:scale-105 transition"
+            >
+              <img
+                src="./assets/images/popular-03.jpg"
+                class="rounded-[25px] w-full mb-4 aspect-[4/3] object-cover"
+              />
+              <div class="flex justify-between text-white">
+                <div>
+                  <h4 class="font-bold">Dota2</h4>
+                  <p class="text-gray-500 text-sm">Steam-X</p>
+                </div>
+                <div class="text-right">
+                  <i class="fa-solid fa-star text-yellow-400"></i> 4.8
+                </div>
+              </div>
+            </div>
+            <div
+              data-aos="fade-up"
+              class="bg-[#27292a] rounded-[25px] p-5 hover:scale-105 transition"
+            >
+              <img
+                src="./assets/images/popular-04.jpg"
+                class="rounded-[25px] w-full mb-4 aspect-[4/3] object-cover"
+              />
+              <div class="flex justify-between text-white">
+                <div>
+                  <h4 class="font-bold">CS-GO</h4>
+                  <p class="text-gray-500 text-sm">Legendary</p>
+                </div>
+                <div class="text-right">
+                  <i class="fa-solid fa-star text-yellow-400"></i> 4.8
+                </div>
+              </div>
+            </div>
+            <div
+              data-aos="fade-up"
+              class="bg-[#27292a] rounded-[25px] p-5 hover:scale-105 transition"
+            >
+              <img
+                src="./assets/images/popular-05.jpg"
+                class="rounded-[25px] w-full mb-4 aspect-[4/3] object-cover"
+              />
+              <div class="flex justify-between text-white">
+                <div>
+                  <h4 class="font-bold">Mini Craft</h4>
+                  <p class="text-gray-500 text-sm">Legendary</p>
+                </div>
+                <div class="text-right">
+                  <i class="fa-solid fa-star text-yellow-400"></i> 4.8
+                </div>
+              </div>
+            </div>
+            <div
+              data-aos="fade-up"
+              class="bg-[#27292a] rounded-[25px] p-5 hover:scale-105 transition"
+            >
+              <img
+                src="./assets/images/popular-06.jpg"
+                class="rounded-[25px] w-full mb-4 aspect-[4/3] object-cover"
+              />
+              <div class="flex justify-between text-white">
+                <div>
+                  <h4 class="font-bold">Eagles Fly</h4>
+                  <p class="text-gray-500 text-sm">Matrix</p>
+                </div>
+                <div class="text-right">
+                  <i class="fa-solid fa-star text-yellow-400"></i> 4.8
+                </div>
+              </div>
+            </div>
+            <div
+              data-aos="fade-up"
+              class="bg-[#27292a] rounded-[25px] p-5 hover:scale-105 transition"
+            >
+              <img
+                src="./assets/images/popular-07.jpg"
+                class="rounded-[25px] w-full mb-4 aspect-[4/3] object-cover"
+              />
+              <div class="flex justify-between text-white">
+                <div>
+                  <h4 class="font-bold">Warface</h4>
+                  <p class="text-gray-500 text-sm">Max 3D</p>
+                </div>
+                <div class="text-right">
+                  <i class="fa-solid fa-star text-yellow-400"></i> 4.8
+                </div>
+              </div>
+            </div>
+            <div
+              data-aos="fade-up"
+              class="bg-[#27292a] rounded-[25px] p-5 hover:scale-105 transition"
+            >
+              <img
+                src="./assets/images/popular-08.jpg"
+                class="rounded-[25px] w-full mb-4 aspect-[4/3] object-cover"
+              />
+              <div class="flex justify-between text-white">
+                <div>
+                  <h4 class="font-bold">Warcraft</h4>
+                  <p class="text-gray-500 text-sm">Legend</p>
+                </div>
+                <div class="text-right">
+                  <i class="fa-solid fa-star text-yellow-400"></i> 4.8
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="absolute -bottom-6 left-1/2 -translate-x-1/2 w-full flex justify-center px-4"
+          >
+            <button
+              class="bg-pink-500 text-white px-6 py-2 text-xs md:px-12 md:py-3 md:text-sm rounded-full font-bold uppercase hover:bg-white hover:text-pink-500 transition-all duration-300 shadow-xl cursor-pointer whitespace-nowrap"
+            >
+              Discover Popular
+            </button>
+          </div>
+        </section>
+        <!-- Section3 -->
+        <section
+          class="bg-[#1f2122] rounded-[45px] p-8 lg:p-10 relative mt-14 mb-3 flex flex-col gap-10"
+        >
+          <h3 class="text-white text-2xl lg:text-3xl font-bold">
+            <span class="underline">Your Gaming</span>
+            <span class="text-pink-500">Library</span>
+          </h3>
+          <div
+            data-aos="fade-right"
+            class="grid grid-cols-2 md:grid-cols-6 items-center gap-y-8 gap-x-4 md:gap-6 bg-[#1f2122] rounded-[30px] text-center md:text-left"
+          >
+            <div class="col-span-2 md:col-span-1 flex justify-center">
+              <img
+                src="./assets/images/game-01.jpg"
+                alt="Dota 2"
+                class="w-24 h-24 md:w-20 md:h-20 rounded-3xl object-cover"
+              />
+            </div>
+
+            <div class="flex flex-col">
+              <h3 class="text-white font-bold">Dota 2</h3>
+              <p class="text-[#5b5b5d]">Sandbox</p>
+            </div>
+
+            <div class="flex flex-col">
+              <h3 class="text-white font-bold">Date Added</h3>
+              <p class="text-[#5b5b5d]">24/08/2025</p>
+            </div>
+
+            <div class="flex flex-col">
+              <h3 class="text-white font-bold">Hours Played</h3>
+              <p class="text-[#5b5b5d]">634 H 22 Mins</p>
+            </div>
+
+            <div class="flex flex-col">
+              <h3 class="text-white font-bold">Currently</h3>
+              <p class="text-[#5b5b5d]">Downloaded</p>
+            </div>
+
+            <div
+              class="col-span-2 md:col-span-1 flex justify-center md:justify-end"
+            >
+              <button
+                class="w-full cursor-pointer md:w-auto border border-[#5b5b5d] text-[#5b5b5d] rounded-full px-8 py-3 hover:bg-pink-500 hover:text-white hover:border-pink-500 transition-all duration-300 font-bold"
+              >
+                Downloaded
+              </button>
+            </div>
+          </div>
+          <hr class="mt-1 text-gray-700" />
+          <div
+            data-aos="fade-right"
+            class="grid grid-cols-2 md:grid-cols-6 items-center gap-y-8 gap-x-4 md:gap-6 bg-[#1f2122] rounded-[30px] text-center md:text-left"
+          >
+            <div class="col-span-2 md:col-span-1 flex justify-center">
+              <img
+                src="./assets/images/game-02.jpg"
+                alt="Fortnite"
+                class="w-24 h-24 md:w-20 md:h-20 rounded-3xl object-cover"
+              />
+            </div>
+
+            <div class="flex flex-col">
+              <h3 class="text-white font-bold">Fortnite</h3>
+              <p class="text-[#5b5b5d]">Sandbox</p>
+            </div>
+
+            <div class="flex flex-col">
+              <h3 class="text-white font-bold">Date Added</h3>
+              <p class="text-[#5b5b5d]">03/04/2025</p>
+            </div>
+
+            <div class="flex flex-col">
+              <h3 class="text-white font-bold">Hours Played</h3>
+              <p class="text-[#5b5b5d]">740 H 52 Mins</p>
+            </div>
+
+            <div class="flex flex-col">
+              <h3 class="text-white font-bold">Currently</h3>
+              <p class="text-[#5b5b5d]">Downloaded</p>
+            </div>
+
+            <div
+              class="col-span-2 md:col-span-1 flex justify-center md:justify-end"
+            >
+              <button
+                class="w-full cursor-pointer md:w-auto border border-pink-500 text-pink-500 rounded-full px-8 py-3 hover:bg-pink-500 hover:text-white hover:border-pink-500 transition-all duration-300 font-bold"
+              >
+                Download
+              </button>
+            </div>
+          </div>
+          <hr class="mt-1 text-gray-700" />
+          <div
+            data-aos="fade-right"
+            class="grid grid-cols-2 md:grid-cols-6 items-center gap-y-8 gap-x-4 md:gap-6 bg-[#1f2122] rounded-[30px] text-center md:text-left"
+          >
+            <div class="col-span-2 md:col-span-1 flex justify-center">
+              <img
+                src="./assets/images/game-01.jpg"
+                alt="CS-GO"
+                class="w-24 h-24 md:w-20 md:h-20 rounded-3xl object-cover"
+              />
+            </div>
+
+            <div class="flex flex-col">
+              <h3 class="text-white font-bold">CS-GO</h3>
+              <p class="text-[#5b5b5d]">Sandbox</p>
+            </div>
+
+            <div class="flex flex-col">
+              <h3 class="text-white font-bold">Date Added</h3>
+              <p class="text-[#5b5b5d]">21/04/2025</p>
+            </div>
+
+            <div class="flex flex-col">
+              <h3 class="text-white font-bold">Hours Played</h3>
+              <p class="text-[#5b5b5d]">892 H 14 Mins</p>
+            </div>
+
+            <div class="flex flex-col">
+              <h3 class="text-white font-bold">Currently</h3>
+              <p class="text-[#5b5b5d]">Downloaded</p>
+            </div>
+
+            <div
+              class="col-span-2 md:col-span-1 flex justify-center md:justify-end"
+            >
+              <button
+                class="w-full cursor-pointer md:w-auto border border-[#5b5b5d] text-[#5b5b5d] rounded-full px-8 py-3 hover:bg-pink-500 hover:text-white hover:border-pink-500 transition-all duration-300 font-bold"
+              >
+                Downloaded
+              </button>
+            </div>
+          </div>
+          <div
+            class="absolute -bottom-6 left-1/2 -translate-x-1/2 w-full flex justify-center px-4"
+          >
+            <button
+              class="bg-pink-500 text-white px-6 py-2 text-xs md:px-12 md:py-3 md:text-sm rounded-full font-bold uppercase hover:bg-white hover:text-pink-500 transition-all duration-300 shadow-xl cursor-pointer whitespace-nowrap"
+            >
+              View Popular
+            </button>
+          </div>
+        </section>
+      </main>
+
+      <footer class="text-center py-10 text-gray-500 text-sm">
+        <p>
+          Copyright © 2026
+          <span class="text-pink-500">Cyborg Gaming</span> Company. All rights
+          reserved.
+        </p>
+      </footer>
+    </div>
+
+    <script>
+      const burger = document.getElementById("burger");
+      const menu = document.getElementById("menu");
+      const l1 = document.getElementById("l1");
+      const l2 = document.getElementById("l2");
+      const l3 = document.getElementById("l3");
+
+      burger.addEventListener("click", () => {
+        // Toggle Menu
+        menu.classList.toggle("translate-x-full");
+        menu.classList.toggle("translate-x-0");
+
+        // Burger Animation
+        l1.classList.toggle("rotate-45");
+        l1.classList.toggle("translate-y-[8px]");
+        l2.classList.toggle("opacity-0");
+        l3.classList.toggle("-rotate-45");
+        l3.classList.toggle("-translate-y-[8px]");
+
+        // Prevent body scroll when menu is open
+        document.body.classList.toggle("overflow-hidden");
+      });
+
+      // Close menu when clicking a link
+      const navLinks = document.querySelectorAll("#menu a");
+      navLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          if (menu.classList.contains("translate-x-0")) {
+            burger.click();
+          }
+        });
+      });
+
+      window.addEventListener("load", function () {
+        const loader = document.getElementById("welcome-screen");
+
+        // Small delay to let user see the cool animation
+        setTimeout(() => {
+          loader.classList.add(
+            "opacity-0",
+            "pointer-events-none",
+            "scale-[1.5]",
+            "blur-3xl",
+          );
+        }, 1500); 
+      });
+    </script>
+    
+    <!-- AOS Script -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+      AOS.init({
+        once: true,
+        duration: 800,
+        easing: 'ease-out-cubic',
+      });
+    </script>
+
+  </body>
+</html>

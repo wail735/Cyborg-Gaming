@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+    />
+    <title>Cyborg Gaming</title>
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style type="text/tailwindcss">
+      @theme {
+        --font-sans: "Poppins", ui-sans-serif, system-ui;
+        --color-brand: #ec4899;
+        --color-dark-bg: #1f2122;
+        --color-card-bg: #27292a;
+      }
+
+      *::selection {
+        background-color: var(--color-brand);
+        color: white;
+      }
+
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #1f2122;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #ec4899;
+        border-radius: 10px;
+      }
+      #menu.active {
+        display: flex;
+      }
+
+      #menu a.active {
+        color: #ec4899;
+        
+      }
+    </style>
+  </head>
+
+  <body
+    class="bg-dark-bg text-gray-300 font-sans antialiased min-h-screen pb-10"
+  >
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <nav class="flex items-center justify-between py-6 relative z-50">
+        <div class="flex items-center gap-8">
+          <a href="index.html" class="shrink-0">
+            <img
+              src="./assets/images/logo.png"
+              alt="Cyborg Logo"
+              class="w-32 md:w-40 hover:opacity-80 transition"
+            />
+          </a>
+
+          <div class="hidden lg:block h-8 w-px bg-gray-500/20"></div>
+
+          <div
+            class="hidden lg:flex items-center bg-card-bg rounded-full px-5 py-2 group focus-within:ring-2 focus-within:ring-brand/50 transition-all"
+          >
+            <i
+              class="fa-solid fa-magnifying-glass text-gray-500 group-focus-within:text-brand"
+            ></i>
+            <input
+              type="text"
+              placeholder="Search games..."
+              class="bg-transparent border-none text-sm outline-none w-64 ml-3 placeholder:text-gray-500 text-white"
+            />
+          </div>
+        </div>
+
+        <button
+          id="burger"
+          class="lg:hidden flex flex-col gap-1.5 p-2 focus:outline-none z-50"
+          aria-label="Toggle Menu"
+        >
+          <span
+            id="l1"
+            class="w-7 h-0.5 bg-brand transition-all duration-300"
+          ></span>
+          <span
+            id="l2"
+            class="w-7 h-0.5 bg-brand transition-all duration-300"
+          ></span>
+          <span
+            id="l3"
+            class="w-7 h-0.5 bg-brand transition-all duration-300"
+          ></span>
+        </button>
+
+        <ul
+          id="menu"
+          class="fixed inset-0 bg-dark-bg/95 flex flex-col items-center justify-center gap-8 translate-x-full transition-transform duration-300 lg:static lg:flex-row lg:bg-transparent lg:translate-x-0 lg:gap-10"
+        >
+          <li>
+            <a
+              href="index.html"
+              class="text-lg lg:text-sm font-medium hover:text-brand transition-colors"
+              >Home</a
+            >
+          </li>
+          <li>
+            <a
+              href="browse.html"
+              class="text-lg lg:text-sm font-medium hover:text-brand transition-colors"
+              >Browse</a
+            >
+          </li>
+          <li>
+            <a
+              href="details.html"
+              class="text-lg lg:text-sm font-medium hover:text-brand transition-colors active"
+              >Details</a
+            >
+          </li>
+          <li>
+            <a
+              href="profile.html"
+              class="flex items-center gap-3 bg-brand text-white px-6 py-2.5 rounded-full font-semibold hover:bg-white hover:text-brand transition-all shadow-lg shadow-brand/20"
+            >
+              Profile
+              <img
+                src="./assets/images/profile-header.jpg"
+                alt="User"
+                class="w-6 h-6 rounded-full border border-white/20 object-cover"
+              />
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <main class="mt-8 rounded-[45px] bg-[#27292a] p-6 lg:p-12">
+        <section class="grid grid-cols-1 gap-6 md:grid-cols-3">
+          <div data-aos="fade-right" class="md:col-span-1 overflow-hidden rounded-[35px]">
+            <img
+              src="./assets/images/feature-left.jpg"
+              alt="Fortnite Left"
+              class="h-full w-full object-cover"
+            />
+          </div>
+
+          <div
+            data-aos="fade-left"
+            class="group relative md:col-span-2 overflow-hidden rounded-[35px]"
+          >
+            <img
+              src="./assets/images/feature-right.jpg"
+              alt="Fortnite Gameplay"
+              class="h-full w-full object-cover"
+            />
+
+            <div class="absolute inset-0 flex items-center justify-center">
+              <a
+                href="https://www.youtube.com/watch?v=r1b03uKWk_M"
+                target="_blank"
+                class="flex h-16 w-16 items-center justify-center rounded-full bg-white text-[#f91942] shadow-2xl transition-all duration-300 hover:scale-110 active:scale-95 cursor-pointer"
+              >
+                <i class="fa-solid fa-play text-2xl translate-x-0.5"></i>
+              </a>
+            </div>
+          </div>
+        </section>
+        <div
+          class="mt-12 text-3xl lg:text-5xl text-white font-bold flex justify-center text-center uppercase"
+        >
+          <h1>Fortnite Details</h1>
+        </div>
+        <section
+          data-aos="fade-up"
+          class="mt-12 overflow-hidden rounded-[40px] bg-zinc-900/50 p-6 backdrop-blur-md border border-white/5 shadow-2xl md:p-10"
+        >
+          <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <div
+              class="group flex items-center justify-between rounded-3xl bg-zinc-800/40 p-6 transition-all hover:bg-zinc-800/60 border border-white/5"
+            >
+              <div class="space-y-1">
+                <h4
+                  class="text-2xl font-black tracking-tight text-white uppercase italic"
+                >
+                  Fortnite
+                </h4>
+                <span
+                  class="inline-flex items-center rounded-full bg-pink-500/10 px-3 py-1 text-xs font-medium text-pink-500"
+                >
+                  Sandbox / Battle Royale
+                </span>
+              </div>
+
+              <div class="flex flex-col items-end gap-3">
+                <div
+                  class="flex items-center gap-1.5 font-bold text-yellow-400"
+                >
+                  <i class="fa-solid fa-star"></i>
+                  <span class="text-white">4.8</span>
+                </div>
+                <div
+                  class="flex items-center gap-1.5 text-sm font-medium text-gray-400"
+                >
+                  <i class="fa-solid fa-download text-pink-500"></i>
+                  <span>2.3M</span>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="grid grid-cols-2 gap-4 rounded-3xl bg-zinc-800/40 p-6 border border-white/5 md:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4"
+            >
+              <div
+                class="flex flex-col items-center justify-center gap-1 text-center md:items-start md:text-left"
+              >
+                <i class="fa-solid fa-star text-yellow-400"></i>
+                <span
+                  class="text-xs text-gray-500 uppercase font-bold tracking-wider"
+                  >Rating</span
+                >
+                <span class="text-sm font-semibold text-white">4.8</span>
+              </div>
+
+              <div
+                class="flex flex-col items-center justify-center gap-1 text-center md:items-start md:text-left"
+              >
+                <i class="fa-solid fa-gamepad text-blue-400"></i>
+                <span
+                  class="text-xs text-gray-500 uppercase font-bold tracking-wider"
+                  >Mode</span
+                >
+                <span class="text-sm font-semibold text-white">Online</span>
+              </div>
+
+              <div
+                class="flex flex-col items-center justify-center gap-1 text-center md:items-start md:text-left"
+              >
+                <i class="fa-solid fa-layer-group text-green-400"></i>
+                <span
+                  class="text-xs text-gray-500 uppercase font-bold tracking-wider"
+                  >Genre</span
+                >
+                <span class="text-sm font-semibold text-white">Action</span>
+              </div>
+
+              <div
+                class="flex flex-col items-center justify-center gap-1 text-center md:items-start md:text-left"
+              >
+                <i class="fa-solid fa-microchip text-purple-400"></i>
+                <span
+                  class="text-xs text-gray-500 uppercase font-bold tracking-wider"
+                  >Performance</span
+                >
+                <span class="text-sm font-semibold text-white">60 FPS</span>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
+          >
+            <div
+              data-aos="zoom-in"
+              class="group overflow-hidden rounded-[40px] border border-white/10 shadow-lg"
+            >
+              <img
+                src="./assets/images/details-01.jpg"
+                alt="Fortnite Gameplay - Action collective"
+                class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+              />
+            </div>
+
+            <div
+              data-aos="zoom-in"
+              class="group overflow-hidden rounded-[40px] border border-white/10 shadow-lg"
+            >
+              <img
+                src="./assets/images/details-02.jpg"
+                alt="Fortnite Gameplay - Mécanique de construction"
+                class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+              />
+            </div>
+
+            <div
+              data-aos="zoom-in"
+              class="group overflow-hidden rounded-[40px] border border-white/10 shadow-lg lg:block"
+            >
+              <img
+                src="./assets/images/details-03.jpg"
+                alt="Fortnite Gameplay - Ambiance et environnement"
+                class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+              />
+            </div>
+          </div>
+
+          <div class="mt-8 max-w-3xl">
+            <p
+              class="leading-relaxed text-gray-400 selection:bg-pink-500 selection:text-white"
+            >
+              <strong class="text-white">Cyborg Gaming</strong> est une
+              organisation d’esport de premier plan. Notre mission est de
+              transformer le potentiel brut en excellence compétitive, en
+              offrant un cadre professionnel aux joueurs pour briller sur la
+              scène mondiale.
+            </p>
+          </div>
+
+          <div class="mt-10">
+            <button
+              class="group relative flex w-full items-center justify-center overflow-hidden rounded-full bg-pink-600 p-5 font-bold uppercase tracking-widest text-white transition-all hover:bg-pink-500 hover:shadow-[0_0_30px_-5px_rgba(236,72,153,0.6)] active:scale-[0.98]"
+            >
+              <span class="relative z-10 flex items-center gap-2">
+                <i class="fa-solid fa-cloud-arrow-down animate-bounce"></i>
+                Download Fortnite Now!
+              </span>
+            </button>
+          </div>
+        </section>
+        <section
+          data-aos="fade-up"
+          class="mt-12 overflow-hidden rounded-[40px] bg-zinc-900/50 p-6 backdrop-blur-md border border-white/5 shadow-2xl md:p-10"
+        >
+          <h1 class="text-3xl lg:text-4xl text-white font-bold">
+            <span class="underline">Other Related</span>
+            <span class="text-pink-500">Games</span>
+          </h1>
+          <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-4">
+            <ul class="divide-y divide-gray-800">
+              <li class="flex items-center justify-between py-5">
+                <div class="flex items-center gap-5">
+                  <img
+                    src="./assets/images/game-01.jpg"
+                    alt="Dota2"
+                    class="w-16 h-16 object-cover rounded-xl"
+                  />
+                  <div>
+                    <h3 class="font-bold text-white">Dota2</h3>
+                    <p class="text-gray-500 text-sm">Sandbox</p>
+                  </div>
+                </div>
+                <div class="flex flex-col items-end gap-2">
+                  <div
+                    class="flex items-center gap-1.5 font-bold text-yellow-400"
+                  >
+                    <i class="fa-solid fa-star text-xs"></i>
+                    <span class="text-white text-sm">4.8</span>
+                  </div>
+                  <div
+                    class="flex items-center gap-1.5 text-xs font-medium text-gray-400"
+                  >
+                    <i class="fa-solid fa-download text-pink-500"></i>
+                    <span>2.3M</span>
+                  </div>
+                </div>
+              </li>
+              <li class="flex items-center justify-between py-5">
+                <div class="flex items-center gap-5">
+                  <img
+                    src="./assets/images/game-01.jpg"
+                    alt="Dota2"
+                    class="w-16 h-16 object-cover rounded-xl"
+                  />
+                  <div>
+                    <h3 class="font-bold text-white">Dota2</h3>
+                    <p class="text-gray-500 text-sm">Sandbox</p>
+                  </div>
+                </div>
+                <div class="flex flex-col items-end gap-2">
+                  <div
+                    class="flex items-center gap-1.5 font-bold text-yellow-400"
+                  >
+                    <i class="fa-solid fa-star text-xs"></i>
+                    <span class="text-white text-sm">4.8</span>
+                  </div>
+                  <div
+                    class="flex items-center gap-1.5 text-xs font-medium text-gray-400"
+                  >
+                    <i class="fa-solid fa-download text-pink-500"></i>
+                    <span>2.3M</span>
+                  </div>
+                </div>
+              </li>
+              <li class="flex items-center justify-between py-5">
+                <div class="flex items-center gap-5">
+                  <img
+                    src="./assets/images/game-02.jpg"
+                    alt="Fortnite"
+                    class="w-16 h-16 object-cover rounded-xl"
+                  />
+                  <div>
+                    <h3 class="font-bold text-white">Fortnite</h3>
+                    <p class="text-gray-500 text-sm">Battle Royale</p>
+                  </div>
+                </div>
+                <div class="flex flex-col items-end gap-2">
+                  <div
+                    class="flex items-center gap-1.5 font-bold text-yellow-400"
+                  >
+                    <i class="fa-solid fa-star text-xs"></i>
+                    <span class="text-white text-sm">4.5</span>
+                  </div>
+                  <div
+                    class="flex items-center gap-1.5 text-xs font-medium text-gray-400"
+                  >
+                    <i class="fa-solid fa-download text-pink-500"></i>
+                    <span>5.1M</span>
+                  </div>
+                </div>
+              </li>
+            </ul>
+
+            <ul class="divide-y divide-gray-800">
+              <li class="flex items-center justify-between py-5">
+                <div class="flex items-center gap-5">
+                  <img
+                    src="./assets/images/game-03.jpg"
+                    alt="CS:GO"
+                    class="w-16 h-16 object-cover rounded-xl"
+                  />
+                  <div>
+                    <h3 class="font-bold text-white">CS:GO</h3>
+                    <p class="text-gray-500 text-sm">FPS</p>
+                  </div>
+                </div>
+                <div class="flex flex-col items-end gap-2">
+                  <div
+                    class="flex items-center gap-1.5 font-bold text-yellow-400"
+                  >
+                    <i class="fa-solid fa-star text-xs"></i>
+                    <span class="text-white text-sm">4.7</span>
+                  </div>
+                  <div
+                    class="flex items-center gap-1.5 text-xs font-medium text-gray-400"
+                  >
+                    <i class="fa-solid fa-download text-pink-500"></i>
+                    <span>3.2M</span>
+                  </div>
+                </div>
+              </li>
+              <li class="flex items-center justify-between py-5">
+                <div class="flex items-center gap-5">
+                  <img
+                    src="./assets/images/game-01.jpg"
+                    alt="Dota2"
+                    class="w-16 h-16 object-cover rounded-xl"
+                  />
+                  <div>
+                    <h3 class="font-bold text-white">Dota2</h3>
+                    <p class="text-gray-500 text-sm">Sandbox</p>
+                  </div>
+                </div>
+                <div class="flex flex-col items-end gap-2">
+                  <div
+                    class="flex items-center gap-1.5 font-bold text-yellow-400"
+                  >
+                    <i class="fa-solid fa-star text-xs"></i>
+                    <span class="text-white text-sm">4.8</span>
+                  </div>
+                  <div
+                    class="flex items-center gap-1.5 text-xs font-medium text-gray-400"
+                  >
+                    <i class="fa-solid fa-download text-pink-500"></i>
+                    <span>2.3M</span>
+                  </div>
+                </div>
+              </li>
+              <li class="flex items-center justify-between py-5">
+                <div class="flex items-center gap-5">
+                  <img
+                    src="./assets/images/game-02.jpg"
+                    alt="Minecraft"
+                    class="w-16 h-16 object-cover rounded-xl"
+                  />
+                  <div>
+                    <h3 class="font-bold text-white">Minecraft</h3>
+                    <p class="text-gray-500 text-sm">Sandbox</p>
+                  </div>
+                </div>
+                <div class="flex flex-col items-end gap-2">
+                  <div
+                    class="flex items-center gap-1.5 font-bold text-yellow-400"
+                  >
+                    <i class="fa-solid fa-star text-xs"></i>
+                    <span class="text-white text-sm">4.9</span>
+                  </div>
+                  <div
+                    class="flex items-center gap-1.5 text-xs font-medium text-gray-400"
+                  >
+                    <i class="fa-solid fa-download text-pink-500"></i>
+                    <span>10M</span>
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </section>
+      </main>
+      <footer class="text-center py-10 text-gray-500 text-sm">
+        <p>
+          Copyright © 2026
+          <span class="text-pink-500">Cyborg Gaming</span> Company. All rights
+          reserved.
+        </p>
+      </footer>
+    </div>
+    
+    <!-- AOS Script -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+      AOS.init({
+        once: true,
+        duration: 800,
+        easing: 'ease-out-cubic',
+      });
+    </script>
+  </body>
+  <script>
+    const burger = document.getElementById("burger");
+    const menu = document.getElementById("menu");
+    const l1 = document.getElementById("l1");
+    const l2 = document.getElementById("l2");
+    const l3 = document.getElementById("l3");
+
+    burger.addEventListener("click", () => {
+      // Toggle Menu
+      menu.classList.toggle("translate-x-full");
+      menu.classList.toggle("translate-x-0");
+
+      // Burger Animation
+      l1.classList.toggle("rotate-45");
+      l1.classList.toggle("translate-y-[8px]");
+      l2.classList.toggle("opacity-0");
+      l3.classList.toggle("-rotate-45");
+      l3.classList.toggle("-translate-y-[8px]");
+
+      // Prevent body scroll when menu is open
+      document.body.classList.toggle("overflow-hidden");
+    });
+
+    // Close menu when clicking a link
+    const navLinks = document.querySelectorAll("#menu a");
+    navLinks.forEach((link) => {
+      link.addEventListener("click", () => {
+        if (menu.classList.contains("translate-x-0")) {
+          burger.click();
+        }
+      });
+    });
+  </script>
+</html>
